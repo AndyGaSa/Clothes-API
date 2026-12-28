@@ -1,9 +1,17 @@
 # Clothes-api
 
-Colthes-api a REST API made with json web server and Node.js. The project is hosted on heroku.
+REST API over `db.json`, zero dependencies (replaces json-server).
+Made for the Koinobori e-commerce clothing shop:
+https://github.com/AndyGaSa/Koinobori_E-commerce
 
-I created this API to make an e-commerce clothing shop called Koinobori. 
+```sh
+bun install   # no dependencies
+bun run start # bun server.js, PORT env (default 3000), HOST env (default 0.0.0.0)
+bun test
+```
 
-You can see the heroku demo here : <a href="https://my-kinobori-api.herokuapp.com/">Heroku Demo <a/>
-  
-Also you can see the Koinobori app where the API is used here : <a href="https://github.com/AndyGaSa/Koinobori_E-commerce">Koinobori Project<a/>
+Node hosts keep working: `bun run start:node` (`node server.js`).
+
+Routes: `GET /`, `GET /stock` (nested objects are traversable, e.g.
+`/stock/clothes`), plus `POST`/`PUT`/`PATCH`/`DELETE` on array collections.
+Writes persist to `db.json` (`DB_PATH` env overrides the file).

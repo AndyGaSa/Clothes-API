@@ -2,25 +2,30 @@
   "name": "clothes-api",
   "version": "1.0.0",
   "description": "My Clothes Api",
-  "main": "server.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+  "homepage": "https://github.com/AndyGaSa/clothes-api#readme",
+  "bugs": {
+    "url": "https://github.com/AndyGaSa/clothes-api/issues"
   },
+  "license": "ISC",
+  "author": "",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AndyGaSa/clothes-api.git"
   },
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/AndyGaSa/clothes-api/issues"
-  },
-  "homepage": "https://github.com/AndyGaSa/clothes-api#readme",
-  "dependencies": {
-    "json-server": "^1.0.0-beta.15"
+  "main": "server.js",
+  "scripts": {
+    "start": "bun server.js",
+    "start:node": "node server.js",
+    "dev": "bun --watch server.js",
+    "test": "bun test",
+    "lint": "bun x oxlint@1.99.0 server.js server.test.js",
+    "fmt": "bun x oxfmt@0.84.0 server.js server.test.js package.json",
+    "fmt:check": "bun x oxfmt@0.84.0 --check server.js server.test.js package.json",
+    "check": "bun run lint && bun test"
   },
   "engines": {
-    "node": "26.x"
-  }
+    "bun": ">=1.2.0",
+    "node": ">=18"
+  },
+  "packageManager": "bun@1.4.4"
 }
